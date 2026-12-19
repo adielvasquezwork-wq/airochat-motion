@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airochat product animations · Lottie handoff</title>
+<meta name="claude:search" content="Handoff tool for the Airochat website product animations. Pick a page and a section, preview its animation over the brand background, scrub through it, and download it as Lottie JSON, dotLottie, MP4, WebM or PNG, with the background as a separate WebP and a link to its Figma section. A calm two-column layout in warm sand and ink tones with one large preview stage.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="swapping">
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path transform="translate(13 16) scale(.1267)" fill="var(--bg-1)" d="M223.468 0L299.072 253.008H229.155L196.328 147.101C196.149 146.522 195.647 146.102 195.046 146.028C194.445 145.954 193.856 146.239 193.542 146.757C153.984 211.927 78.9348 251.455 0 252.981V187.939C37.0374 185.884 71.8473 174.903 100.547 151.971L101.549 151.163C143.448 117.127 161.682 65.5413 156.378 13.4873L156.247 12.248L154.918 0H223.468Z"/></svg>
+    <span class="brand-name">Product animations</span>
+  </div>
+  <nav class="pages" id="pages" aria-label="Pages"></nav>
+  <button class="btn ghost" id="allBtn" type="button">Download all</button>
+</header>
+
+<main class="app">
+  <nav class="list" id="list" aria-label="Animations on this page"></nav>
+
+  <section class="stage">
+    <div class="head">
+      <div class="head-text fade">
+        <h1 id="title">Loading</h1>
+        <p id="story"></p>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" id="figmaTop" target="_blank" rel="noopener">Open in Figma</a>
+        <button class="btn ghost" id="bgBtn" type="button">Background WebP</button>
+        <div class="split">
+          <button class="btn" id="lottieBtn" type="button">Download Lottie</button>
+          <button class="btn more" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="More formats">
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+          </button>
+          <div class="menu" id="menu">
+            <div id="dl" class="dl"></div>
+            <div class="opts">
+              <label>Video size <select id="optScale"><option value="2">2x</option><option value="1">1x</option></select></label>
+              <label>Frame rate <select id="optFps"><option value="30">30 fps</option><option value="60">60 fps</option></select></label>
+              <label class="check"><input type="checkbox" id="optBg" checked> Background in video and still</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="variants fade" id="variants" role="tablist" aria-label="Version"></div>
+
+    <div class="viewport" id="viewport">
+      <div class="well" id="well">
+        <img id="bgImg" alt="" hidden>
+        <div class="lottie" id="lottie"></div>
+      </div>
+    </div>
+
+    <div class="transport">
+      <button class="icon-btn" id="playBtn" type="button" aria-label="Play or pause">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path id="playIcon" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+      </button>
+      <div class="scrub">
+        <div class="marks" id="marks"></div>
+        <input type="range" id="scrub" min="0" max="100" value="0" step="1" aria-label="Scrub through the animation">
+      </div>
+      <span class="time" id="time">0.00 / 0.00 s</span>
+      <button class="toggle" id="bgToggle" type="button" aria-pressed="true">Background</button>
+    </div>
+
+    <p class="summary fade" id="summary"></p>
+    <p class="note fade" id="note" hidden></p>
+
+    <details class="details" id="details">
+      <summary>Build details</summary>
+      <div class="cols fade">
+        <section><h2>Spec</h2><dl id="spec" class="spec"></dl></section>
+        <section><h2>Figma</h2><div id="figmaLinks" class="links"></div></section>
+        <section><h2>In Framer</h2><ol id="framer" class="steps"></ol></section>
+      </div>
+    </details>
+  </section>
+</main>
+<div class="toast" id="status" role="status"></div>
+
+<script src="vendor/lottie.min.js"></script>
+<script src="zip.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
