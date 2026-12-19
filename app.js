@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const FIGMA_FILE = 'https://www.figma.com/design/S6iPqMUD1P2DhL7jWW6b1u/Airochat?node-id=';
+  const FIGMA_FILE = '';
   const $ = id => document.getElementById(id);
   const el = (tag, props, ...kids) => {
     const n = document.createElement(tag);
@@ -16,7 +16,7 @@
     for (const kid of kids) if (kid != null) n.append(kid);
     return n;
   };
-  const figmaUrl = id => FIGMA_FILE + String(id).replace(':', '-');
+  const figmaUrl = id => (FIGMA_FILE && id ? FIGMA_FILE + String(id).replace(':', '-') : '');
   const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
   const secs = (frames, fps) => (frames / fps).toFixed(frames / fps >= 10 ? 1 : 2) + ' s';
   const store = {
@@ -137,7 +137,7 @@
 
     $('title').textContent = e.title;
     $('story').textContent = e.story || '';
-    $('figmaTop').href = figmaUrl(e.figma);
+    { const ft = $('figmaTop'); if (ft) { const u = figmaUrl(e.figma); ft.hidden = !u; if (u) ft.href = u; } }
     const note = $('note');
     note.hidden = !e.note; note.textContent = e.note || '';
 
@@ -239,6 +239,7 @@
   /* ---------- side panels ---------- */
   function renderFigma() {
     const e = S.entry, box = $('figmaLinks');
+    if (!box || !FIGMA_FILE) return;
     box.textContent = '';
     const link = (label, id, tail) => el('a', { href: figmaUrl(id), target: '_blank', rel: 'noopener' }, el('span', { text: label }), el('span', { text: tail || 'Open' }));
     if (e.kind === 'states' && e.figmaStates && e.figmaStates.length) {
@@ -365,8 +366,8 @@
     const L = [];
     L.push(e.title, '='.repeat(e.title.length), '');
     if (e.story) L.push(e.story, '');
-    L.push('Figma section: ' + figmaUrl(e.figma));
-    if (e.kind === 'states' && e.figmaStates) e.figmaStates.forEach((id, i) => L.push('  State ' + (i + 1) + ', ' + e.labels[i] + ': ' + figmaUrl(id)));
+    if (FIGMA_FILE) L.push('Figma section: ' + figmaUrl(e.figma));
+    if (FIGMA_FILE && e.kind === 'states' && e.figmaStates) e.figmaStates.forEach((id, i) => L.push('  State ' + (i + 1) + ', ' + e.labels[i] + ': ' + figmaUrl(id)));
     L.push('', 'Animation size: ' + e.w + ' x ' + e.h + ' px, 60 fps');
     if (e.bg.file) {
       L.push('Background: ' + e.bg.w + ' x ' + e.bg.h + ' px (2x file is ' + e.bg.px[0] + ' x ' + e.bg.px[1] + ')');
@@ -411,7 +412,7 @@
       for (const e of rows) {
         say('Packing ' + e.title + ' (' + (++n) + ' of ' + S.entries.length + ').');
         files.push(...await bundle(e, p.id + '/' + e.id + '/'));
-        index.push('  ' + p.id + '/' + e.id + '/   ' + e.title + '   ' + figmaUrl(e.figma));
+        index.push('  ' + p.id + '/' + e.id + '/   ' + e.title + (FIGMA_FILE ? '   ' + figmaUrl(e.figma) : ''));
       }
       index.push('');
     }
