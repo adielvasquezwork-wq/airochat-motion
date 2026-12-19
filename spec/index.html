@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airochat website · Build spec for Framer</title>
+<meta name="description" content="Build spec for the Airochat website: layout, colour, type, components, states, assets, breakpoints and page notes for the Framer build.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg-0: #ECEAE2; --bg-1: #F6F5F0; --bg-2: #E4E2D9; --bg-5: #FFFFFF;
+  --fg: #231F1C; --fg-1: #5D5952; --fg-2: #8A867C;
+  --line: rgba(35, 31, 28, 0.09); --line-2: rgba(35, 31, 28, 0.16);
+  --hover: rgba(35, 31, 28, 0.05); --sel: rgba(35, 31, 28, 0.09);
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(.3, .7, .2, 1);
+  --top-h: 52px; --nav-w: 216px; --ctl-h: 32px; --r-ctl: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-0: #1B1815; --bg-1: #231F1C; --bg-2: #15120F; --bg-5: #2D2925;
+    --fg: #EAE7D6; --fg-1: #BEB9AB; --fg-2: #8F897D;
+    --line: rgba(234, 231, 214, 0.09); --line-2: rgba(234, 231, 214, 0.18);
+    --hover: rgba(234, 231, 214, 0.06); --sel: rgba(234, 231, 214, 0.11);
+  }
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top-h) + 20px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg-1); color: var(--fg); font: 14px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+a { color: inherit; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px; }
+code { font: 12.5px/1 var(--mono); background: var(--hover); padding: 2px 5px; border-radius: 5px; white-space: nowrap; }
+
+.top { position: sticky; top: 0; z-index: 10; height: var(--top-h); display: flex; align-items: center; gap: 20px; padding: 0 16px; background: var(--bg-1); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; color: inherit; text-decoration: none; }
+.brand-name { font-weight: 600; font-size: 13px; letter-spacing: -.005em; }
+.top-links { display: flex; gap: 8px; margin-left: auto; }
+.btn { height: var(--ctl-h); padding: 0 13px; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: transparent; color: var(--fg); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; transition: background .18s var(--ease); }
+.btn:hover { background: var(--hover); }
+.btn.solid { background: var(--fg); color: var(--bg-1); border-color: transparent; }
+.btn.solid:hover { background: var(--fg); opacity: .86; }
+
+.app { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); }
+.toc { position: sticky; top: var(--top-h); align-self: start; height: calc(100vh - var(--top-h)); overflow-y: auto; padding: 14px 8px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.toc a { display: block; padding: 7px 10px; border-radius: var(--r-ctl); color: var(--fg-1); font-size: 13px; text-decoration: none; transition: background .18s var(--ease), color .18s var(--ease); }
+.toc a:hover { background: var(--hover); color: var(--fg); }
+.toc a[aria-current="true"] { background: var(--sel); color: var(--fg); font-weight: 500; }
+
+.doc { padding: 40px 32px 96px; max-width: 1000px; }
+.doc > header h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+.doc > header p { color: var(--fg-1); max-width: 68ch; margin-top: 10px; font-size: 15px; }
+.meta { color: var(--fg-2); font-size: 13px; margin-top: 14px; }
+section { padding-top: 56px; }
+h2 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.012em; }
+h3 { font-size: 14px; font-weight: 600; margin-top: 28px; }
+section > p, section > ul, section > ol { color: var(--fg-1); max-width: 72ch; margin-top: 10px; }
+section > ul, section > ol { padding-left: 18px; }
+section li + li { margin-top: 6px; }
+section strong { color: var(--fg); font-weight: 500; }
+
+.table { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-5); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 500; color: var(--fg-2); white-space: nowrap; }
+td:first-child { font-weight: 500; white-space: nowrap; }
+td { color: var(--fg-1); }
+td:first-child { color: var(--fg); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line-2); vertical-align: -2px; margin-right: 8px; }
+
+.open { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-5); overflow: hidden; }
+.open div { padding: 18px 20px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.open div:nth-child(2n) { border-right: 0; }
+.open div:nth-last-child(-n+2) { border-bottom: 0; }
+.open h3 { margin: 0; }
+.open p { color: var(--fg-1); margin-top: 6px; font-size: 13px; }
+
+@media (max-width: 860px) {
+  .app { display: block; }
+  .toc { position: static; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; scrollbar-width: none; }
+  .toc a { white-space: nowrap; flex: none; }
+  table { min-width: 540px; }
+  .doc { padding: 28px 16px 72px; }
+  .doc > header h1 { font-size: 24px; }
+  .open { grid-template-columns: 1fr; }
+  .open div { border-right: 0; }
+  .open div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .top-links .btn:not(.solid) { display: none; }
+  td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="Airochat handoff, back to product animations">
+    <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path transform="translate(13 16) scale(.1267)" fill="var(--bg-1)" d="M223.468 0L299.072 253.008H229.155L196.328 147.101C196.149 146.522 195.647 146.102 195.046 146.028C194.445 145.954 193.856 146.239 193.542 146.757C153.984 211.927 78.9348 251.455 0 252.981V187.939C37.0374 185.884 71.8473 174.903 100.547 151.971L101.549 151.163C143.448 117.127 161.682 65.5413 156.378 13.4873L156.247 12.248L154.918 0H223.468Z"/></svg>
+    <span class="brand-name">Build spec</span>
+  </a>
+  <div class="top-links">
+    <a class="btn" href="../">Product animations</a>
+    <a class="btn solid" href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=1-8738" target="_blank" rel="noopener">Open in Figma</a>
+  </div>
+</header>
+
+<div class="app">
+<nav class="toc" id="toc" aria-label="Sections">
+  <a href="#open">Before you build</a>
+  <a href="#file">The Figma file</a>
+  <a href="#layout">Layout</a>
+  <a href="#colour">Colour</a>
+  <a href="#type">Type</a>
+  <a href="#components">Components</a>
+  <a href="#states">States</a>
+  <a href="#assets">Assets</a>
+  <a href="#breakpoints">Breakpoints</a>
+  <a href="#pages">Page by page</a>
+</nav>
+
+<main class="doc">
+<header>
+  <h1>Airochat website: build spec for Framer</h1>
+  <p>Everything the Framer build needs next to the Figma file: the layout grid, colour and type values, components, interactive states, assets, proposed breakpoints and notes for each of the ten pages.</p>
+  <p class="meta">Updated December 19, 2026 · Design width 1440 px · 10 pages, 71 state frames</p>
+</header>
+
+<section id="open">
+  <h2>Before you build</h2>
+  <p>Four things are still open. None of them blocks starting the build, but each has to be closed before launch.</p>
+  <div class="open">
+    <div><h3>Font licences</h3><p>The file uses trial cuts of ABC Arizona Mix and Season Sans. Licensed web files (WOFF2) are needed to upload them to Framer as custom fonts.</p></div>
+    <div><h3>Tablet and phone layouts</h3><p>Only the 1440 px desktop width is drawn. The collapse rules under <a href="#breakpoints">Breakpoints</a> are a proposal to build from.</p></div>
+    <div><h3>Placeholder copy</h3><p>Pricing add-ons show <code>[Rate]</code> six times. About shows bracketed founder and team names, roles and a draft founder letter.</p></div>
+    <div><h3>About hero photo</h3><p>The source image is 700 x 467 px and is shown 1,392 px wide. It needs an original at least 2,800 px wide.</p></div>
+  </div>
+</section>
+
+<section id="file">
+  <h2>The Figma file</h2>
+  <p>The website lives on the <a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=1-8738" target="_blank" rel="noopener">Website page of the Airochat Brand Kit file</a>. It is prepared for Framer’s Figma to HTML with Framer plugin: copy a page in Figma, paste it in Framer, then set up styles, components and breakpoints there.</p>
+  <ul>
+    <li><strong>One section per page.</strong> Each holds one 1440 px page frame with vertical auto layout, clipping and a background fill, so a whole page pastes in one go.</li>
+    <li><strong>Every page section is an auto layout stack</strong> that fills the page width and is named in page order, for example <code>02 · Goal demo · 8.2</code>. The number after the name is the reference in the Notion page outline.</li>
+    <li><strong>States sit to the right of each page,</strong> in the same row as their section, named <code>section · state NN · label</code>. The frame inside the page is the default state.</li>
+    <li><strong>Shared parts sit in <a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-10209" target="_blank" rel="noopener">00 · Components</a>:</strong> nav, mega menus, footer, button and stepper item.</li>
+    <li><strong>The insides of product illustrations are absolute on purpose.</strong> They are not rebuilt in Framer. They ship as Lottie files from the <a href="../">product animations tool</a>.</li>
+  </ul>
+  <p>Figma variables and text styles do not arrive in Framer as styles. Create the colour and text styles below in Framer first, then check fonts, images and spacing after each paste.</p>
+</section>
+
+<section id="layout">
+  <h2>Layout</h2>
+  <div class="table"><table>
+    <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Desktop design width</td><td>1440 px</td></tr>
+      <tr><td>Content container</td><td>1216 px, 112 px side padding</td></tr>
+      <tr><td>Nav and footer container</td><td>1280 px, 80 px side padding</td></tr>
+      <tr><td>Home hero panel</td><td>1408 px, 16 px margin</td></tr>
+      <tr><td>Section padding, top and bottom</td><td>120 px (Pricing and the Platform sections 112 px)</td></tr>
+      <tr><td>Section header to content</td><td>56 px (48 px on Home)</td></tr>
+      <tr><td>Section header</td><td>H2 640 px wide on the left, lead 420 px wide on the right, top aligned</td></tr>
+      <tr><td>Stepper sections</td><td>420 px step list, 56 px gap, visual well fills the rest</td></tr>
+      <tr><td>Radius</td><td>16 wells and cards, 12 inner cards, 8 controls, pill for buttons and chips</td></tr>
+      <tr><td>Cards</td><td>Flat, 1 px hairline #231F1C at 8%, no drop shadow</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="colour">
+  <h2>Colour</h2>
+  <p>These are the variable names used in the Figma file. The second line of two-tone headlines is #231F1C at 45% opacity.</p>
+  <div class="table"><table>
+    <thead><tr><th>Token</th><th>Hex</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#231F1C"></span>text/primary</td><td class="num">#231F1C</td><td>Headlines, body, primary button fill</td></tr>
+      <tr><td><span class="sw" style="background:#6B665E"></span>text/secondary</td><td class="num">#6B665E</td><td>Leads and secondary copy</td></tr>
+      <tr><td><span class="sw" style="background:#7A746C"></span>text/caption</td><td class="num">#7A746C</td><td>Captions and small labels</td></tr>
+      <tr><td><span class="sw" style="background:#8A8479"></span>text/muted</td><td class="num">#8A8479</td><td>Muted labels at 18 px and larger only (3.7:1 on white)</td></tr>
+      <tr><td><span class="sw" style="background:#A8A29A"></span>text/faint</td><td class="num">#A8A29A</td><td>Faint labels and inactive steps</td></tr>
+      <tr><td><span class="sw" style="background:#FFFFFF"></span>text/inverse</td><td class="num">#FFFFFF</td><td>Text on dark sections and on brand images</td></tr>
+      <tr><td><span class="sw" style="background:#FBFAF5"></span>bg/page</td><td class="num">#FBFAF5</td><td>Page background</td></tr>
+      <tr><td><span class="sw" style="background:#FFFFFF"></span>bg/surface</td><td class="num">#FFFFFF</td><td>Cards and product windows</td></tr>
+      <tr><td><span class="sw" style="background:#F5F3EF"></span>bg/well</td><td class="num">#F5F3EF</td><td>Flat wells and tiles</td></tr>
+      <tr><td><span class="sw" style="background:#EDEAE4"></span>bg/well-strong</td><td class="num">#EDEAE4</td><td>Pressed or nested wells</td></tr>
+      <tr><td><span class="sw" style="background:#F3F2E8"></span>bg/sand</td><td class="num">#F3F2E8</td><td>Chat bubbles, sand sections</td></tr>
+      <tr><td><span class="sw" style="background:#231F1C"></span>bg/inverse</td><td class="num">#231F1C</td><td>Dark sections</td></tr>
+      <tr><td><span class="sw" style="background:#2E2723"></span>bg/inverse-raised</td><td class="num">#2E2723</td><td>Cards inside dark sections</td></tr>
+      <tr><td><span class="sw" style="background:#E7E4DA"></span>border/default</td><td class="num">#E7E4DA</td><td>Dividers</td></tr>
+      <tr><td><span class="sw" style="background:#DAD6C8"></span>border/strong</td><td class="num">#DAD6C8</td><td>Input and control outlines</td></tr>
+      <tr><td><span class="sw" style="background:#ECE9E4"></span>border/subtle</td><td class="num">#ECE9E4</td><td>Hairlines on warm backgrounds</td></tr>
+      <tr><td><span class="sw" style="background:#E65703"></span>accent/primary</td><td class="num">#E65703</td><td>Brand orange. Large brand areas only, not small accents on white</td></tr>
+      <tr><td><span class="sw" style="background:#2F8A4E"></span>color/green/600</td><td class="num">#2F8A4E</td><td>Status</td></tr>
+      <tr><td><span class="sw" style="background:#25D366"></span>color/green/whatsapp</td><td class="num">#25D366</td><td>WhatsApp mark only</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="type">
+  <h2>Type</h2>
+  <h3>Fonts</h3>
+  <div class="table"><table>
+    <thead><tr><th>Font</th><th>Weights in the file</th><th>Role</th><th>In Framer</th></tr></thead>
+    <tbody>
+      <tr><td>ABC Arizona Mix</td><td>Regular</td><td>Headlines, numerals, FAQ questions</td><td>Custom font, licensed WOFF2 from Dinamo</td></tr>
+      <tr><td>Season Sans</td><td>Regular, Medium, SemiBold</td><td>Leads, body, titles, buttons, interface text</td><td>Custom font, licensed WOFF2 from Displaay</td></tr>
+      <tr><td>Space Mono</td><td>Regular</td><td>The few mono labels: step numbers, counters</td><td>Google Fonts, built into Framer</td></tr>
+      <tr><td>Mrs Saint Delafield</td><td>Regular</td><td>Founder signatures on About only</td><td>Google Fonts, built into Framer</td></tr>
+    </tbody>
+  </table></div>
+  <p>SemiBold appears only a handful of times, in product illustrations. If the mono label font changes to the brand kit’s OCR B, sizes and tracking stay the same.</p>
+
+  <h3>Text styles</h3>
+  <p>Create these as Framer text styles. Sizes are font size over line height, in pixels.</p>
+  <div class="table"><table>
+    <thead><tr><th>Style</th><th>Font</th><th>Size / line</th><th>Tracking</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Hero</td><td>Arizona Mix Regular</td><td class="num">64 / 68</td><td class="num">-1.5%</td><td>The page H1 in every hero except WhatsApp</td></tr>
+      <tr><td>Hero split</td><td>Arizona Mix Regular</td><td class="num">56 / 60</td><td class="num">-1.5%</td><td>WhatsApp hero H1, beside the phone</td></tr>
+      <tr><td>Footer CTA</td><td>Arizona Mix Regular</td><td class="num">48 / 54</td><td class="num">-1.5%</td><td>Headline of the footer call to action</td></tr>
+      <tr><td>H2</td><td>Arizona Mix Regular</td><td class="num">40 / 46</td><td class="num">-1%</td><td>Section titles</td></tr>
+      <tr><td>Numeral</td><td>Arizona Mix Regular</td><td class="num">40 / 44</td><td class="num">-1%</td><td>Stats and prices</td></tr>
+      <tr><td>H3</td><td>Arizona Mix Regular</td><td class="num">24 / 30</td><td class="num">-0.5%</td><td>Card and sub-section titles</td></tr>
+      <tr><td>FAQ question</td><td>Arizona Mix Regular</td><td class="num">20 / 28</td><td class="num">-0.5%</td><td>FAQ rows</td></tr>
+      <tr><td>Lead</td><td>Season Sans Regular</td><td class="num">18 / 28</td><td class="num">0</td><td>Section leads</td></tr>
+      <tr><td>Title</td><td>Season Sans Medium</td><td class="num">18 / 26</td><td class="num">0</td><td>Step and card titles</td></tr>
+      <tr><td>Title small</td><td>Season Sans Medium</td><td class="num">16 / 22</td><td class="num">0</td><td>Small card titles</td></tr>
+      <tr><td>Body</td><td>Season Sans Regular</td><td class="num">15 / 24</td><td class="num">0</td><td>Body copy</td></tr>
+      <tr><td>Body strong</td><td>Season Sans Medium</td><td class="num">15 / 24</td><td class="num">0</td><td>Emphasis, card titles</td></tr>
+      <tr><td>Body small</td><td>Season Sans Regular</td><td class="num">14 / 20</td><td class="num">0</td><td>Pricing lists and table cells</td></tr>
+      <tr><td>Body small strong</td><td>Season Sans Medium</td><td class="num">14 / 20</td><td class="num">0</td><td>Table headers, small buttons</td></tr>
+      <tr><td>Small</td><td>Season Sans Regular</td><td class="num">13 / 20</td><td class="num">0</td><td>Captions, meta</td></tr>
+      <tr><td>Small strong</td><td>Season Sans Medium</td><td class="num">13 / 20</td><td class="num">0</td><td>Emphasised captions</td></tr>
+      <tr><td>Button</td><td>Season Sans Medium</td><td class="num">15 / 20</td><td class="num">0</td><td>Buttons</td></tr>
+      <tr><td>Nav</td><td>Season Sans Medium</td><td class="num">13.5 / 20</td><td class="num">0</td><td>Nav links</td></tr>
+      <tr><td>Footer link</td><td>Season Sans Regular</td><td class="num">13.5 / 22</td><td class="num">0</td><td>Footer links</td></tr>
+      <tr><td>Label</td><td>Space Mono Regular</td><td class="num">11 / 16</td><td class="num">4%</td><td>Rare mono labels</td></tr>
+    </tbody>
+  </table></div>
+  <p>A few one-off sizes are intended: the 52 px numerals in Home Real results, the 32 px numerals in Broadcasts Learn, and the Blog cover titles at 44 and 32 px. Text inside product illustrations ships inside the Lottie files as outlines and needs no Framer style.</p>
+  <p>Each page has one H1, the hero headline. Section titles are H2 and card titles are H3. Photos need alt text. Illustrations are decorative unless they carry copy the section text does not repeat.</p>
+</section>
+
+<section id="components">
+  <h2>Components</h2>
+  <p>The masters sit together in <a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-10209" target="_blank" rel="noopener">00 · Components</a>.</p>
+  <div class="table"><table>
+    <thead><tr><th>Component</th><th>Figma source</th><th>Variants and properties</th></tr></thead>
+    <tbody>
+      <tr><td>Nav with announcement bar</td><td>Nav, in 00 · Components</td><td>One state. Three mega menus beside it: Products, Solutions, Resources</td></tr>
+      <tr><td>Footer</td><td>Footer and Footer links, in 00 · Components</td><td>CTA card, three steps, link columns. The same on all ten pages</td></tr>
+      <tr><td>Button</td><td>Button, in 00 · Components</td><td>Primary, Secondary, Inverse primary, Inverse secondary. 44 px high, 20 px side padding, pill</td></tr>
+      <tr><td>Stepper item</td><td>Stepper / Item, in 00 · Components</td><td>State Active or Inactive, Theme Light or Dark. Number, Title, Description, Show description</td></tr>
+      <tr><td>FAQ accordion</td><td>FAQ section on 8 pages</td><td>Row open or closed. First row open by default</td></tr>
+      <tr><td>Tabs with canvas</td><td>Home System 8.6, Inbox 8.3, AI hero</td><td>One tab active, canvas swaps per tab</td></tr>
+      <tr><td>Carousel</td><td>Broadcasts Moments, About vision 5.2</td><td>Start and later slides drawn as state frames</td></tr>
+      <tr><td>Plan finder slider</td><td>Pricing Plan finder</td><td>Pro default, plus Free, Max and Enterprise frames</td></tr>
+    </tbody>
+  </table></div>
+  <p>Buttons also appear at 40 px (Platform sections, Pricing table) and 32 px (card actions) with 14 px text. Call-to-action buttons on the pages are drawn as plain frames that match the Button variants, so build them as the one Button component.</p>
+  <p>Hover, pressed and focus states are not drawn. Suggested defaults: primary hover fill #2E2723, secondary hover fill #F5F3EF, focus ring 2 px #231F1C with 2 px offset, 150 ms ease-out.</p>
+</section>
+
+<section id="states">
+  <h2>States</h2>
+  <p>Every interactive section has its other states drawn as full-width frames to the right of its page, in the same row as the section.</p>
+  <div class="table"><table>
+    <thead><tr><th>Page</th><th>State frames</th><th>Sections covered</th></tr></thead>
+    <tbody>
+      <tr><td>Home</td><td class="num">12</td><td>Goal demo 8.2, AI + your team 8.5, System 8.6, Who it’s for 8.7</td></tr>
+      <tr><td>Airochat AI</td><td class="num">9</td><td>Hero tabs, Airo Pilot, AI in everyday work</td></tr>
+      <tr><td>Automation</td><td class="num">10</td><td>What you can automate, Multiple ways in 8.5, Run and learn 8.6</td></tr>
+      <tr><td>Inbox</td><td class="num">8</td><td>Customer context 8.2, AI in the conversation 8.3, Conversation to action 8.5</td></tr>
+      <tr><td>Broadcasts</td><td class="num">7</td><td>Moments, Audience 8.3, Airo Pilot 8.5, Learn 8.7</td></tr>
+      <tr><td>Creators</td><td class="num">5</td><td>Loud inbox, What your fans actually see</td></tr>
+      <tr><td>WhatsApp</td><td class="num">13</td><td>What you can automate 6.2, See how it works, AI on WhatsApp 6.6</td></tr>
+      <tr><td>Pricing</td><td class="num">3</td><td>Plan finder</td></tr>
+      <tr><td>About</td><td class="num">4</td><td>Our vision 5.2, slides 02 to 05</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="assets">
+  <h2>Assets</h2>
+  <div class="table"><table>
+    <thead><tr><th>Asset</th><th>Format</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Product UI illustrations</td><td>Lottie</td><td>From the <a href="../">product animations tool</a>, one per section and state. Play-once files end on the Figma design</td></tr>
+      <tr><td>Brand backgrounds behind illustrations</td><td>WebP</td><td>Each is a brand image with a soft blur and a noise overlay. Use the flattened WebP from the animations tool as is. Do not rebuild the blur and noise in Framer</td></tr>
+      <tr><td>Photos</td><td>WebP or AVIF</td><td>About hero, vision, founders and team. Home Who it’s for</td></tr>
+      <tr><td>Dot grids and diagram connectors</td><td>SVG</td><td>One vector per grid, named Dots</td></tr>
+      <tr><td>Icons and logos</td><td>SVG</td><td>Channel marks, the Airochat mark, nav icons</td></tr>
+      <tr><td>Avatars</td><td>WebP, 2x</td><td>8 portraits shown at 28 to 34 px</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="breakpoints">
+  <h2>Breakpoints</h2>
+  <p>These collapse rules are a proposal. No tablet or phone frame exists in the file.</p>
+  <div class="table"><table>
+    <thead><tr><th>Rule</th><th>Desktop 1200 and up</th><th>Tablet 810</th><th>Phone 390</th></tr></thead>
+    <tbody>
+      <tr><td>Side padding</td><td class="num">112</td><td class="num">40</td><td class="num">20</td></tr>
+      <tr><td>Section padding</td><td class="num">120</td><td class="num">88</td><td class="num">64</td></tr>
+      <tr><td>Hero</td><td class="num">64 / 68</td><td class="num">48 / 52</td><td class="num">36 / 40</td></tr>
+      <tr><td>Footer CTA</td><td class="num">48 / 54</td><td class="num">40 / 46</td><td class="num">32 / 38</td></tr>
+      <tr><td>H2</td><td class="num">40 / 46</td><td class="num">34 / 40</td><td class="num">28 / 34</td></tr>
+      <tr><td>Lead</td><td class="num">18 / 28</td><td class="num">17 / 26</td><td class="num">16 / 24</td></tr>
+      <tr><td>Section header</td><td>Two columns</td><td>Stacked, lead under H2</td><td>Stacked</td></tr>
+      <tr><td>Hero split</td><td>Copy left, stage right</td><td>Stacked, copy first</td><td>Stacked, stage cropped to 4:3</td></tr>
+      <tr><td>Stepper sections</td><td>List left, well right</td><td>Well on top, list below</td><td>Accordion, well under the open step</td></tr>
+      <tr><td>Three-card rows</td><td>3 columns</td><td>3 columns</td><td>1 column</td></tr>
+      <tr><td>Platform bento</td><td>2 rows of 2</td><td>2 rows of 2</td><td>1 column</td></tr>
+      <tr><td>Tabs with canvas</td><td>Tabs in one row</td><td>Tabs scroll sideways</td><td>Tabs scroll sideways</td></tr>
+      <tr><td>Pricing plans</td><td>4 columns</td><td>2 columns</td><td>1 column</td></tr>
+      <tr><td>Pricing compare table</td><td>Full table</td><td>Scrolls sideways, first column fixed</td><td>One plan at a time with a plan switch</td></tr>
+      <tr><td>Nav</td><td>Full nav</td><td>Logo and menu button</td><td>Logo and menu button, menus as a full-screen accordion</td></tr>
+      <tr><td>FAQ</td><td>Title left, list right</td><td>Stacked</td><td>Stacked</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pages">
+  <h2>Page by page</h2>
+  <p>Each page name opens its section in Figma.</p>
+  <div class="table"><table>
+    <thead><tr><th>Page</th><th>Sections</th><th>What to know before building it</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-71" target="_blank" rel="noopener">Home</a></td><td class="num">8 + footer</td><td>The nav is the first child of 01 · Hero, above the hero panel. Real results uses one-off 52 px numerals. Who it’s for is a stacked photo card with three audiences as states.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-1305" target="_blank" rel="noopener">Airochat AI</a></td><td class="num">10 + footer</td><td>The hero is a light panel with two tabs, and the second tab is drawn as a state. 8.4 Airo Agent uses the 1280 px container with 80 px side padding.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-2551" target="_blank" rel="noopener">Automation</a></td><td class="num">8 + footer</td><td>Centred hero with the product window on a brand image. The window runs past the bottom of its stage on purpose. The journey canvas dot grid is one vector.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-3711" target="_blank" rel="noopener">Inbox</a></td><td class="num">7 + footer</td><td>Centred hero on a brand image. 8.3 has five tabs, four of them as states, and its window runs past the bottom of the stage on purpose.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-4974" target="_blank" rel="noopener">Broadcasts</a></td><td class="num">9 + footer</td><td>Centred hero on a brand image. Moments is a carousel that overflows the page on purpose. 8.7 Learn uses one-off 32 px numerals.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-6127" target="_blank" rel="noopener">Creators</a></td><td class="num">6 + footer</td><td>Centred hero on a brand image. The chat preview in What your fans actually see is dark by design.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-6921" target="_blank" rel="noopener">WhatsApp</a></td><td class="num">8 + footer</td><td>The hero is a split layout with a phone. The chat previews in See how it works and 6.6 are dark by design.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-8354" target="_blank" rel="noopener">Pricing</a></td><td class="num">6 + footer</td><td><code>[Rate]</code> placeholders in add-ons. Plan lists and the compare table use Body small. Plan cards overlap the hero panel.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-9547" target="_blank" rel="noopener">Blog</a></td><td class="num">5 + footer</td><td>Cover titles are one-off sizes, 44 and 32 px. This page becomes the Framer CMS template.</td></tr>
+      <tr><td><a href="https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=172-9750" target="_blank" rel="noopener">About</a></td><td class="num">7 + footer</td><td>Placeholder names, roles and letter. Low-resolution hero photo. Vision 5.2 has five slides, four of them as states.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('#toc a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      var a = map[e.target.id];
+      if (a) a.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
