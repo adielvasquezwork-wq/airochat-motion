@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const FIGMA_FILE = '';
+  const FIGMA_FILE = 'https://www.figma.com/design/Bms6dqLzH5njeOnetTFjPr/Airochat-Brand-Kit?node-id=';
   const $ = id => document.getElementById(id);
   const el = (tag, props, ...kids) => {
     const n = document.createElement(tag);
