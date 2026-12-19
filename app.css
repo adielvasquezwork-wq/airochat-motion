@@ -34,6 +34,7 @@ button, select, input { font: inherit; color: inherit; }
 .pages button:hover { background: var(--hover); color: var(--fg); }
 .pages button[aria-current="true"] { background: var(--sel); color: var(--fg); font-weight: 500; }
 
+.top-actions { display: flex; gap: 8px; margin-left: auto; flex: none; }
 .btn { height: var(--ctl-h); padding: 0 13px; border-radius: var(--r-ctl); border: 1px solid transparent; background: var(--fg); color: var(--bg-1); font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap; transition: background .18s var(--ease), opacity .18s var(--ease), border-color .18s var(--ease); }
 .btn:hover { opacity: .86; }
 .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line-2); }
